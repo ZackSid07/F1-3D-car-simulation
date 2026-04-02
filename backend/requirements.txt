@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+fastf1
+google-genai
+httpx
+redis
+pydantic
+pydantic-settings
+python-dotenv
+pandas
+numpy
