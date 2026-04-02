@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --f1-red: #e10600;
+  --f1-dark: #0a0a0f;
+  --f1-card: #12121a;
+  --f1-border: #1e1e2e;
+  --f1-muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0f;
+  color: #ffffff;
+  font-family: var(--font-inter, "Inter", sans-serif);
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0f; }
+::-webkit-scrollbar-thumb { background: #2d2d3d; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3d3d5d; }
+
+.search-glow:focus-within {
+  box-shadow: 0 0 0 2px rgba(225, 6, 0, 0.4), 0 0 30px rgba(225, 6, 0, 0.1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-in { animation: slideIn 0.4s ease-out forwards; }
+
+.race-card { animation: slideIn 0.4s ease-out forwards; opacity: 0; }
+.race-card:nth-child(1) { animation-delay: 0ms; }
+.race-card:nth-child(2) { animation-delay: 60ms; }
+.race-card:nth-child(3) { animation-delay: 120ms; }
+.race-card:nth-child(4) { animation-delay: 180ms; }
+.race-card:nth-child(5) { animation-delay: 240ms; }
+.race-card:nth-child(6) { animation-delay: 300ms; }
+.race-card:nth-child(7) { animation-delay: 360ms; }
+.race-card:nth-child(8) { animation-delay: 420ms; }
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pulse-red { animation: pulse-red 1.5s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 2s linear infinite; }
