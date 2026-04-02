@@ -1,75 +1,43 @@
 # F1 3D Car Simulation
 
-A robust, web-based 3D simulation of Formula 1 races based on real-world telemetry data. This project fetches telemetry via FastF1 (Python/FastAPI) and renders the race seamlessly using a modern frontend (Next.js, React Three Fiber).
+A full-stack 3D Formula 1 simulation web application that allows users to visualize real F1 telemetry data in an interactive 3D environment. This project retrieves real telemetry data (X, Y, Z coordinates, and speed) of fastest laps from any historical F1 race using `fastf1`, and uses an AI-powered natural language query feature to get the context and specific parameters.
 
 ## Features
 
-- **3D Track Geometry**: Accurate, 1:1 replica of real-world F1 circuits, synchronizing 2D minimaps with 3D track paths.
-- **Realistic Telemetry Simulation**: Cars behave precisely according to historical telemetry, featuring linear interpolation for smooth car movement tracking over time.
-- **Dynamic Camera Systems**: Seamless transitions between dynamic chase cameras and static, high-angle isometric isometric cameras.
-- **Performance Optimized**: Maintains consistent 60fps utilizing optimized React Three Fiber rendering loops and buffered geometry for progressive racing paths.
-- **Scalable Architecture**: Flexible backend based on FastAPI, paired with a Next.js App Router front end.
+- **Natural Language Search:** Uses Google's Generative AI (Gemini) to parse user queries (e.g., "Verstappen vs Hamilton Abu Dhabi 2021") to automatically identify the year, track, and drivers, alongside generating a thrilling historical summary of their battle.
+- **Real Telemetry Data:** Integrates with the `fastf1` Python library to retrieve actual telemetry data consisting of track positions (X, Y, Z) and car speeds for requested drivers' fastest laps.
+- **3D Visualization:** Employs a Next.js frontend with React Three Fiber to render paths and car representations accurately within a 3D space, capturing real driving lines.
+- **FastAPI Backend:** A lightweight and performant FastAPI backend to act as the intermediary between FastF1, the LLM, and the user interface.
 
-## Architecture & Tech Stack
+## Project Structure
 
-**Frontend**:
-- Framework: Next.js (TypeScript, tailwind CSS)
-- 3D Rendering engine: React Three Fiber, Three.js
-- Styling: Tailwind CSS
+- `backend/`: FastF1 and FastAPI backend responsible for LLM querying and telemetry extraction.
+- `frontend/`: Next.js & React Three Fiber frontend for dynamic 3D rendering of the tracks and racing lines.
 
-**Backend**:
-- Framework: Python with FastAPI
-- Data Fetching: FastF1 for importing historical race data.
-- Setup: Pydantic models, uvicorn
+## Backend Setup
 
-## Setup Instructions
-
-### 1. Backend Setup
-
-1. Navigate to the backend directory:
+1. Navigate to the `backend/` directory.
+2. Create a virtual environment and activate it:
    ```bash
-   cd backend
+   python -m venv .venv
+   source .venv/bin/activate  # On Windows use: .venv\Scripts\activate
    ```
-2. Create and activate a Python virtual environment:
-   ```bash
-   python -m venv venv
-   source venv/Scripts/activate # Windows
-   # source venv/bin/activate # Mac/Linux
-   ```
-3. Install dependencies:
+3. Install the required dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-4. Copy `.env.example` to `.env` and fill it in (if applicable):
-   ```bash
-   cp .env.example .env
+4. Set up your `.env` file with your Google API Key:
+   ```env
+   GOOGLE_API_KEY="your-gemini-api-key"
    ```
-5. Start the backend:
+5. Run the FastAPI development server:
    ```bash
    uvicorn main:app --reload
    ```
+   The backend will be available at `http://localhost:8000`.
 
-### 2. Frontend Setup
+## API Endpoints
 
-1. Navigate to the frontend workspace (e.g. `frontend/opensource-compass-frontend`):
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` to view the running app.
-
-## Project Structure
-- `/backend`: The FastAPI application fetching the historical F1 data.
-- `/frontend`: The Next.js 3D implementation displaying the visual output.
-- `start-backend.bat` & `start-frontend.bat`: Shortcut scripts to launch individual services.
-
-## License
-
-MIT License
+- `POST /api/search`: Parses a natural language query into structured JSON (`year`, `track_name`, `driver_1_code`, `driver_2_code`, and `summary`).
+- `POST /api/telemetry`: Retrieves the fastest lap X, Y, Z, and Speed telemetry for two specified drivers at a given race.
+- `GET /health`: Checks if the backend is running.

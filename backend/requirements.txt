@@ -1,11 +1,7 @@
 fastapi
-uvicorn[standard]
-fastf1
-google-genai
-httpx
-redis
+uvicorn
 pydantic
-pydantic-settings
 python-dotenv
+google-generativeai
+fastf1
 pandas
-numpy
